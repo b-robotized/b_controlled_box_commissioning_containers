@@ -58,6 +58,19 @@ RUN chmod +x /usr/local/bin/clone_robot_dir
 RUN git clone -b master https://github.com/b-robotized/ros_team_workspace.git /opt/ros_team_workspace/
 RUN cd /opt/ros_team_workspace/rtwcli && pip3 install -r requirements.txt --break-system-packages && cd -
 
+# common repos for all robots (common.jazzy.repos). Build them once into an underlay at /opt/b_robotized.
+# Interactive shells source the underlay.
+COPY common.jazzy.repos /tmp/common.jazzy.repos
+RUN mkdir -p /opt/b_robotized/src && \
+    vcs import /opt/b_robotized/src < /tmp/common.jazzy.repos && \
+    apt update && rosdep update --rosdistro jazzy && \
+    rosdep install --from-paths /opt/b_robotized/src --ignore-src -y && \
+    cd /opt/b_robotized && \
+    source /opt/ros/jazzy/setup.bash && \
+    colcon build --merge-install --cmake-args -DBUILD_TESTING=OFF && \
+    rm -rf build log /tmp/common.jazzy.repos /var/lib/apt/lists/*
+RUN echo "source /opt/b_robotized/install/setup.bash" >> /etc/bash.bashrc
+
 # generic, non-root user for the client environment
 RUN groupadd --gid 1001 b-robotized
 RUN useradd --create-home --shell /bin/bash --uid 1001 --gid 1001 b-robotized && \
