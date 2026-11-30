@@ -26,8 +26,12 @@ env:
 
 jobs:
   base:
-    name: rtw-tools
+    name: rtw-tools ${{ matrix.distro }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [jazzy, kilted]
     permissions:
       contents: read
       packages: write
@@ -48,12 +52,12 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: common
-          file: common/rtw-tools.jazzy.Dockerfile
+          file: common/rtw-tools.${{ matrix.distro }}.Dockerfile
           push: ${{ env.PUSH == 'true' }}
-          tags: ${{ env.REGISTRY }}/rtw-tools:jazzy
+          tags: ${{ env.REGISTRY }}/rtw-tools:${{ matrix.distro }}
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-          cache-from: type=gha,scope=rtw-tools
-          cache-to: type=gha,scope=rtw-tools,mode=max
+          cache-from: type=gha,scope=rtw-tools-${{ matrix.distro }}
+          cache-to: type=gha,scope=rtw-tools-${{ matrix.distro }},mode=max
 
   robots:
     name: ${{ matrix.robot }}
@@ -99,7 +103,7 @@ jobs:
           file: common/rtw-tools.jazzy.Dockerfile
           push: true
           tags: ${{ env.LOCAL_REGISTRY }}/rtw-tools:jazzy
-          cache-from: type=gha,scope=rtw-tools
+          cache-from: type=gha,scope=rtw-tools-jazzy
 
       - name: Docker meta
         id: meta

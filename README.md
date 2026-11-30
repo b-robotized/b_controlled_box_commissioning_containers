@@ -34,6 +34,7 @@ If you just want to **run** a pre-built container without modifications, *you do
 b_controlled_box_commissioning_containers/
   common/                       # Base image layer
     rtw-tools.jazzy.Dockerfile  #   - ROS 2 Jazzy + ROS Team Workspace
+    rtw-tools.kilted.Dockerfile #   - ROS 2 Kilted + ROS Team Workspace
     build.sh                    #   - Build script for the base image
     entrypoint.sh               #   - Container entrypoint
     clone_robot_dir.sh          #   - Script for cloning robot workspace files
@@ -55,6 +56,8 @@ b_controlled_box_commissioning_containers/
   fanuc/                        # Fanuc robot image
     comissioning.Dockerfile
     fanuc.jazzy.repos
+  <robot>/comissioning.kilted.Dockerfile, <robot>.kilted.repos
+                                # Kilted version of each robot image (not tested yet)
   build-robot-image.sh          # Build script
 ```
 
@@ -214,4 +217,4 @@ The `Docker` GitHub workflow (`.github/workflows/docker-build.yml`) builds the b
 - **Git tag** (e.g. `1.6.x`): builds all images and pushes them to `ghcr.io/b-robotized/b_controlled_box_commissioning_containers` with the tag as image tag.
 - **Manual run** (Actions → Docker → Run workflow): same as a git tag, with the image tag from the `version` input.
 
-The base image is always pushed as `rtw-tools:jazzy`.
+The base images are pushed as `rtw-tools:jazzy` and `rtw-tools:kilted`. The workflow builds only the Jazzy robot images. The Kilted robot images are not in the workflow yet.
