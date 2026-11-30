@@ -12,11 +12,13 @@ set -e
 # Most users do NOT need to run this script. The pre-built base image is
 # pulled automatically when you build a robot image. Only run this if you
 # need to modify the base layer itself.
+#
+# Usage: ./build.sh [jazzy|kilted]  (default: jazzy)
 # ---------------------------------------------------------------------------
 
 CONTAINER_REGISTRY_URL="ghcr.io/b-robotized/b_controlled_box_commissioning_containers"
 IMAGE_NAME="rtw-tools"
-IMAGE_TAG="jazzy"
+IMAGE_TAG="${1:-jazzy}"
 FULL_IMAGE_PATH="${CONTAINER_REGISTRY_URL}/${IMAGE_NAME}:${IMAGE_TAG}"
 
 echo "Building base tooling image..."
