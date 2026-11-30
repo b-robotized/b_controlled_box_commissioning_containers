@@ -1,0 +1,9 @@
+repositories:
+  foreman:
+    type: git
+    url: https://github.com/ros-controls/foreman.git
+    version: master
+  b_robotized_moveit_plugins:
+    type: git
+    url: https://github.com/b-robotized/b_robotized_moveit_plugins.git
+    version: master

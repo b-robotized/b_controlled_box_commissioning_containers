@@ -34,6 +34,7 @@ If you just want to **run** a pre-built container without modifications, *you do
 b_controlled_box_commissioning_containers/
   common/                       # Base image layer
     rtw-tools.jazzy.Dockerfile  #   - ROS 2 Jazzy + ROS Team Workspace
+    common.jazzy.repos          #   - Repos that every robot image gets (built into the base image)
     build.sh                    #   - Build script for the base image
     entrypoint.sh               #   - Container entrypoint
     clone_robot_dir.sh          #   - Script for cloning robot workspace files
@@ -68,6 +69,7 @@ All commissioning images follow a two-layer structure:
   Layer 1 (Base):    rtw-tools:jazzy
                      - osrf/ros:jazzy-desktop
                      - ROS Team Workspace (RTW)
+                     - Common repos from common/common.jazzy.repos (foreman, b_robotized_moveit_plugins)
                      - chrony NTP server
                      - Generic 'b-robotized' user
 
