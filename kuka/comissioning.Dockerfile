@@ -49,6 +49,10 @@ RUN git clone -n --depth=1 --filter=tree:0 https://github.com/ros-controls/ros2_
   git sparse-checkout set --no-cone /ros2_controllers_test_nodes && \
   git checkout
 
+# Build kuka_drivers without kuka-external-control-sdk: only the robot manager nodes, no hardware
+# interfaces (they run on the b»controlled box). rosdep and colcon read this variable.
+ENV KUKA_EXTERNAL_CONTROL_SDK=OFF
+
 # run rosdep install
 WORKDIR /home/b-robotized/comissioning/ros2_jazzy
 RUN sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -r -y
